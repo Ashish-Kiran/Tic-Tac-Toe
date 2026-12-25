@@ -1,0 +1,29 @@
+import { useState } from "react";
+
+export default function Player({ initialName, symbol, isActive }) {
+    const [playerName, setPlayerName] = useState(initialName);
+  const [isEditing, setIsEditing] = useState(false);
+  function handleClick() {
+    setIsEditing(isEditing => !isEditing);
+  }
+
+  function handleChange (event){
+    setPlayerName(event.target.value);
+  }
+
+  let editablePlyerName = <span className="player-name">{playerName}</span>;
+  if (isEditing) {
+    editablePlyerName = <input type="text" required defaultValue={playerName} onChange={handleChange}/>;
+  }
+  return (
+    <>
+      <li className={isActive ? 'active' : undefined}> 
+        <span className="player">
+            {editablePlyerName}
+          <span className="player-symbol">{symbol}</span>
+        </span>
+        <button onClick={handleClick}>{isEditing ? "Save" : "Edit"}</button>
+      </li>
+    </>
+  );
+}
